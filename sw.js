@@ -1,6 +1,6 @@
 // Guarda só a "casca" do app para abrir sem rede. Dados de previsão nunca são cacheados aqui
 // (o app guarda a última previsão no próprio aparelho e avisa quando está offline).
-const V = 'mare-vento-v1';
+const V = 'mare-vento-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

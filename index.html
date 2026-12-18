@@ -567,7 +567,7 @@ function seaCard(off, td) {
     <div><span class="small mute">Swell</span><b>${fmtL(v('swell_wave_height'), 1)}</b><span class="small">${C.num(v('swell_wave_period'), 0)} s · de ${C.dir(v('swell_wave_direction'))}</span></div>
     <div><span class="small mute">Mar de vento</span><b>${fmtL(v('wind_wave_height'), 1)}</b><span class="small">ondas geradas pelo vento local</span></div>
     <div><span class="small mute">Água do mar</span><b>${v('sea_surface_temperature') == null ? '—' : fmtT(v('sea_surface_temperature'))}</b><span class="small">temperatura da superfície</span></div>
-    <div><span class="small mute">Corrente</span><b>${cur == null ? '—' : C.num(C.cWind(cur, S.units.wind), 1)} <small style="font-size:14px">${cur == null ? '' : uW()}</small></b><span class="small">${cur == null ? '' : 'fluindo para ' + C.dir(v('ocean_current_direction'))}</span></div>
+    <div><span class="small mute">Corrente</span><b>${cur == null ? '—' : C.num(C.cWind(cur, S.units.wind), 1)} <small style="font-size:14px">${cur == null ? '' : uW()}</small></b><span class="small">${cur == null ? '' : cur < 0.1 ? 'praticamente parada' : 'fluindo para ' + C.dir(v('ocean_current_direction'))}</span></div>
     <div><span class="small mute">Ondas — máx. 24 h</span><b>${fmtL(maxW, 1)}</b><span class="small">altura significativa</span></div>
   </div><p class="small mute" style="margin:10px 0 0">Valores de mar aberto no ponto marinho mais próximo; na arrebentação as ondas mudam conforme o fundo e a orientação da praia.</p></section>`;
 }
